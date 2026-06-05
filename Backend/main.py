@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import joblib
+import html
 
 app = FastAPI()
 
@@ -29,15 +30,18 @@ def home():
     return {
         "message": "Spam Email Classifier API Running"
     }
-    
-    
+
+
 @app.post("/predict")
 def predict_spam(data: EmailRequest):
-    # Strict 0 or 1 prediction
-    prediction = int(pipeline.predict([data.email])[0])
+    # Clean up HTML entities like &#39; before processing
+    cleaned_text = html.unescape(data.email)
     
-    # Get probabilities: [[prob_of_ham, prob_of_spam]]
-    probabilities = pipeline.predict_proba([data.email])[0]
+    # Strict 0 or 1 prediction using the cleaned text
+    prediction = int(pipeline.predict([cleaned_text])[0])
+    
+    # Get probabilities: [[prob_of_ham, prob_of_spam]] using the cleaned text
+    probabilities = pipeline.predict_proba([cleaned_text])[0]
     
     # Extract the confidence score matching the predicted class
     confidence = probabilities[1] if prediction == 1 else probabilities[0]
