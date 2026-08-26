@@ -109,6 +109,32 @@ Python • Machine Learning • NLP • Scikit-learn • TF-IDF • LinearSVC �
 - Browser Extension Development
 - Real-Time Inference
 
+## 📊 Model Evaluation & Performance
+
+Final Model — LinearSVC
+
+Metric	Score:-
+Accuracy : 97.72%
+Precision :	96.38%
+Recall :	97.43%
+F1 Score :	96.91%
+
+
+Classification Report
+
+          precision    recall   f1-score   support
+
+      0       0.99      0.98      0.98      2229
+      1       0.96      0.97      0.97      1286
+
+    accuracy                           0.98      3515
+   macro avg       0.97      0.98      0.98      3515
+weighted avg       0.98      0.98      0.98      3515
+
+
+Model Summary
+LinearSVC achieved an F1 Score of 96.91% and an accuracy of 97.72% on 3,515 test samples.
+
 
 ## ⚠️ Current Limitations
 
