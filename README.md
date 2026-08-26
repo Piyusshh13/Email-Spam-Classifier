@@ -126,11 +126,7 @@ Classification Report
 
       0       0.99      0.98      0.98      2229
       1       0.96      0.97      0.97      1286
-
-    accuracy                           0.98      3515
-   macro avg       0.97      0.98      0.98      3515
-weighted avg       0.98      0.98      0.98      3515
-
+      
 
 Model Summary
 LinearSVC achieved an F1 Score of 96.91% and an accuracy of 97.72% on 3,515 test samples.
